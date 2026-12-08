@@ -1,0 +1,140 @@
+[package]
+name = "perp_dex"
+version = "0.2.3"
+edition = "2024"
+
+readme = "README.md"
+license = "Apache-2.0"
+
+keywords = ["trading", "perpetual", "dex", "websocket", "quant"]
+categories = [
+    "api-bindings",
+    "asynchronous",
+    "finance",
+]
+
+repository = "https://github.com/Lqz13Th/perp_dex"
+documentation = "https://docs.rs/perp_dex"
+
+description = "Stock-perp DEX venues for extrema_infra."
+
+[dependencies]
+extrema_infra = { version = "0.7.2", features = ["hyperliquid"] }
+futures-util = { version = "0.3.34", optional = true }
+base64 = { version = "0.23.1", optional = true }
+goldilocks-crypto = { version = "=0.1.2", optional = true }
+poseidon-hash = { version = "=0.1.4", optional = true }
+reqwest = { version = "0.13.5", features = ["json", "gzip"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tracing = "0.1.45"
+
+[dev-dependencies]
+futures-util = "0.3.34"
+tokio = { version = "1.55.0", features = ["full"] }
+tokio-tungstenite = "0.30.0"
+tracing-subscriber = "0.3.24"
+
+[features]
+default = ["all"]
+
+all = [
+    "apex",
+    "lighter",
+    "aster",
+    "arcus",
+    "edgex",
+    "extended",
+    "grvt",
+    "nado",
+    "pacifica",
+]
+
+lighter = ["dep:base64", "dep:goldilocks-crypto", "dep:poseidon-hash", "reqwest/form", "reqwest/query"]
+aster = []
+arcus = []
+apex = []
+edgex = ["dep:futures-util"]
+extended = []
+grvt = ["dep:futures-util"]
+nado = []
+pacifica = []
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "stock_bbo"
+required-features = ["all"]
+
+[[example]]
+name = "bbo_recorder"
+required-features = ["all"]
+
+[[test]]
+name = "ws_replay"
+required-features = ["all"]
+
+[[test]]
+name = "live_rest"
+required-features = ["all"]
+
+[[test]]
+name = "live_ws"
+required-features = ["all"]
+
+[[test]]
+name = "grvt_replay"
+required-features = ["all"]
+
+[[test]]
+name = "grvt_live"
+required-features = ["all"]
+
+[[test]]
+name = "pacifica_replay"
+required-features = ["all"]
+
+[[test]]
+name = "pacifica_live"
+required-features = ["all"]
+
+[[test]]
+name = "edgex_replay"
+required-features = ["all"]
+
+[[test]]
+name = "edgex_live"
+required-features = ["all"]
+
+[[test]]
+name = "nado_replay"
+required-features = ["all"]
+
+[[test]]
+name = "nado_live"
+required-features = ["all"]
+
+[[test]]
+name = "apex_replay"
+required-features = ["all"]
+
+[[test]]
+name = "apex_live"
+required-features = ["all"]
+
+[[test]]
+name = "extended_replay"
+required-features = ["all"]
+
+[[test]]
+name = "extended_live"
+required-features = ["all"]
+
+[[example]]
+name = "lighter_private"
+required-features = ["lighter"]
+
+[[example]]
+name = "lighter_private_ws"
+required-features = ["lighter"]
